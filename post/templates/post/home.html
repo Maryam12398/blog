@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #3498db;
+            margin-right: 15px;
+        }
+
+        a:hover {
+            color: #2c3e50;
+        }
+
+        .header-links {
+            margin-bottom: 20px;
+        }
+
+        .post {
+            background-color: #fff;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .post h3 {
+            margin: 0 0 10px;
+        }
+
+        .post a {
+            font-weight: bold;
+        }
+
+        .post a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-links">
+        <a href="{% url 'add_author' %}">Add New Author</a>
+        <a href="{% url 'add_post' %}">Add New Post</a>
+    </div>
+
+    {% for post in posts %}
+    <div class="post">
+        <h3>
+            <a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a>
+        </h3>
+        <p>{{ post.content|truncatewords:20 }}</p>  <!-- Optional: show snippet of content -->
+    </div>
+    {% empty %}
+        <p>No posts available yet.</p>
+    {% endfor %}
+
+</body>
+</html>

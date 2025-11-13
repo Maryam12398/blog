@@ -1,0 +1,22 @@
+{% extends 'post/base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 50px auto; padding: 20px; background-color: #fff; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.2);">
+    <h1 style="text-align: center; color: #333;">Add New Post</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div style="text-align: center; margin-top: 20px;">
+            <button type="submit" style="
+                background-color: #3498db; 
+                color: white; 
+                border: none; 
+                padding: 10px 20px; 
+                border-radius: 5px; 
+                cursor: pointer;
+                font-size: 16px;
+            ">Submit</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
