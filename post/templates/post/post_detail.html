@@ -2,6 +2,7 @@
 {% extends 'post/base.html' %}
 
 {% block content %}
+
 <div style="max-width: 800px; margin: 50px auto; padding: 25px; background-color: #fff; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
     
     <h1 style="color: #333; margin-bottom: 10px;">{{ post.title }}</h1>
@@ -16,5 +17,27 @@
     </div>
 
 </div>
+
+<form action="{% url 'like_post' post.slug %}" method="POST">
+    {% csrf_token %}
+    <button type="submit">
+        👍 Like ({{ post.like_set.count }})
+    </button>
+</form>
+
+<form action="{% url 'comment_post' post.slug %}" method="POST">
+    {% csrf_token %}
+    <textarea name="comment_text" placeholder="Write a comment..." required></textarea>
+    <button type="submit">Comment</button>
+</form>
+<h3>Comments</h3>
+
+{% for c in post.comment_set.all %}
+    <p><b>{{ c.comment_by.name }}</b> ({{ c.comment_at }}):  
+    {{ c.comment_text }}</p>
+{% empty %}
+    <p>No comments yet.</p>
+{% endfor %}
 {% endblock %}
+
 
