@@ -1,11 +1,12 @@
-<!-- templates/post/signup.html -->
 <h2>Signup</h2>
+
 <form method="POST">
     {% csrf_token %}
-    
+
     {{ form.as_p }}
 
     <button type="submit">Signup</button>
+
     {% if form.errors %}
         <ul style="color:red;">
             {% for field in form %}
@@ -13,6 +14,7 @@
                     <li>{{ error }}</li>
                 {% endfor %}
             {% endfor %}
+
             {% for error in form.non_field_errors %}
                 <li>{{ error }}</li>
             {% endfor %}

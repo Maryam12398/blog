@@ -1,10 +1,18 @@
+{# In your base.html or the template used by AddPostView #}
+
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
     <title>My Blog</title>
+    {# ... other links ... #}
 </head>
 <body>
+    {# Your content block #}
     {% block content %}
-    {% endblock %}
+    {% endblock content %}
+
+    {# Add the CKEditor JS below the content block #}
+    {{ form.media }} 
 </body>
 </html>

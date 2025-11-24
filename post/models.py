@@ -1,9 +1,11 @@
+
 from django.db import models
 from django.utils.text import slugify
 from django.utils import timezone
-# from django.contrib.auth.models import User
+from django.contrib.auth.models import AbstractUser
+from django_ckeditor_5.fields import CKEditor5Field
+from taggit.managers import TaggableManager
 
-# Create your models here.
 class Author(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField(blank=False, null=False)
@@ -11,13 +13,27 @@ class Author(models.Model):
     address = models.CharField(max_length=50)
     def __str__(self):
         return self.name
+class Tag(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    slug = models.SlugField(max_length=50, unique=True, editable=False)
+
+    def save(self, *args, **kwargs):
+      if not self.slug:
+        self.slug = slugify(self.name)
+      super().save(*args, **kwargs)
+      
+    def __str__(self):
+        return self.name
+    
+    class Meta:
+        ordering = ['name']
 
 class Post(models.Model):
     title = models.CharField(max_length=50)
     author = models.ForeignKey(Author, on_delete=models.CASCADE)
     publish_date = models.DateTimeField(default=timezone.now)
-    content = models.TextField(default='No content yet')
-    
+    content = CKEditor5Field(default='No content yet')
+    tags = models.ManyToManyField(Tag, related_name='posts', blank=True)
     slug = models.SlugField(blank=True)  
 
     def save(self, *args, **kwargs):
@@ -30,10 +46,9 @@ class Post(models.Model):
     
 
 
-class BlogUser(models.Model):
-  
-  name = models.CharField(max_length=100)
-  email = models.EmailField(blank=False, null=False)
+class BlogUser(AbstractUser):
+  name = models.CharField(max_length=100,unique=True)
+  email = models.EmailField(blank=False, null=False,unique=True)
   
   def __str__(self):
      return self.name
@@ -52,5 +67,7 @@ class comment(models.Model):
    comment_by = models.ForeignKey(BlogUser,on_delete=models.CASCADE)
    comment_text = models.TextField(default="comment")
    comment_at = models.DateTimeField(auto_now_add=True)
+   tags = TaggableManager(blank=True)
    def __str__(self):
       return f"{self.comment_by.name} comment {self.blog.title}"
+   

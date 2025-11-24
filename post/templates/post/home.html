@@ -59,7 +59,7 @@
         <h3>
             <a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a>
         </h3>
-        <p>{{ post.content|truncatewords:20 }}</p>  <!-- Optional: show snippet of content -->
+        <p>{{ post.content|truncatewords:20|striptags }}</p>
     </div>
     {% empty %}
         <p>No posts available yet.</p>
